@@ -17,10 +17,10 @@ const Projects = () => {
           <div key={project.id} className="project-card">
             <div className="project-img">
               <img src={project.image} alt={project.title} className="primary-img" />
-              <img src={project.hoverImage} alt={project.title} className="secondary-img" />
+              {project.hoverImage && <img src={project.hoverImage} alt={`${project.title} preview`} className="secondary-img" />}
               <div className="project-overlay">
                 <a href={project.github} target="_blank" rel="noopener noreferrer" className="icon-btn"><FaGithub /></a>
-                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="icon-btn"><FaExternalLinkAlt /></a>
+                {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="icon-btn"><FaExternalLinkAlt /></a>}
               </div>
             </div>
             

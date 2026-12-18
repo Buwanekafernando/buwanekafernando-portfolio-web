@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import StackIcon from 'tech-stack-icons';
-import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaFileDownload, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaFileDownload, FaExternalLinkAlt, FaTrophy, FaUsers } from 'react-icons/fa';
 import '../styles/Home.css';
 import '../styles/About.css';
 import '../styles/Experience.css';
@@ -15,6 +14,7 @@ import cvFile from '../assets/CV of Buwaneka_Fernando.pdf';
 import { workExperience, education } from '../data/experience';
 import { projects } from '../data/projects';
 import { certificates } from '../data/certificates';
+import { achievements, leadership } from '../data/achievements';
 import Section from '../components/Section';
 
 const Home = () => {
@@ -22,7 +22,7 @@ const Home = () => {
   const totalProjects = projects.length;
   const aiProjects = projects.filter(p => p.tags.some(t => t.toLowerCase().includes('python') || t.toLowerCase().includes('ml') || t.toLowerCase().includes('ai') || t.toLowerCase().includes('tensorflow'))).length;
   const webProjects = projects.filter(p => p.tags.some(t => t.toLowerCase().includes('react') || t.toLowerCase().includes('node') || t.toLowerCase().includes('web') || t.toLowerCase().includes('html'))).length;
-  const problemSolvingProjects = 3; // Hardcoded as per user request context or manually categorized
+  const featuredProjects = projects.filter(p => p.featured).length;
 
   const techStackGroups = [
     {
@@ -42,7 +42,7 @@ const Home = () => {
     },
     {
       title: 'Web Development & Frameworks',
-      description: 'MERN stack, React.js, Spring Boot, FastAPI, WebSocket, Vue.js, TypeScript',
+      description: 'FastAPI, React.js, Spring Boot, MERN stack, Streamlit, WebSocket, Vue.js',
       items: [
         { name: 'html5', label: 'HTML5' },
         { name: 'css3', label: 'CSS3' },
@@ -70,7 +70,7 @@ const Home = () => {
     },
     {
       title: 'Data Science & Machine Learning',
-      description: 'ETL/ELT pipelines, Pandas, NumPy, Scikit-Learn, TensorFlow, NLP,  Random Forest, Regression, LLMs, K-Means, Clustering',
+      description: 'Pandas, NumPy, Scikit-learn, TensorFlow, NLP, RoBERTa, DistilBERT, Hugging Face Transformers, LLM integration, forecasting, and ETL/ELT pipelines',
       items: [
         { name: 'analytics', label: 'Analytics' },
         { name: 'pandas', label: 'Pandas' },
@@ -82,8 +82,8 @@ const Home = () => {
       ],
     },
     {
-      title: 'Tools & Platforms',
-      description: 'VS Code, GitHub, Cloudinary, Android Studio, RStudio, Figma, Power BI, Jupyter Notebook, Microsoft SQL Server Management Studio',
+      title: 'Data & Analytics Platforms',
+      description: 'Databricks, Microsoft Fabric, Power BI, Jupyter Notebook, Git, GitHub, Postman, and SQL Server Management Studio',
       items: [
         { name: 'vscode', label: 'VS Code' },
         { name: 'github', label: 'GitHub' },
@@ -100,7 +100,7 @@ const Home = () => {
     },
     {
       title: 'Cloud & APIs',
-      description: 'Google Cloud Storage, REST APIs, AWS, Microsoft Azure',
+      description: 'Microsoft Azure, AWS, Google Cloud Storage, REST APIs, Gemini API, Google Maps API, JWT, and cloud-based AI integrations',
       items: [
         { name: 'gcloud', label: 'Google Cloud' },
         { name: 'aws', label: 'AWS' },
@@ -123,14 +123,14 @@ const Home = () => {
           >
             <h2 className="hero-greeting">Hi, I'm</h2>
             <h1 className="hero-name">Buwaneka <span className="text-gradient">Fernando</span></h1>
-            <h3 className="hero-tagline">Data Science Student | Web Developer</h3>
+            <h3 className="hero-tagline">Data Engineering • AI/ML • Cloud Development</h3>
             <p className="hero-intro">
-              I build data-driven applications and modern web experiences.
-              Currently exploring the intersection of Big Data and Frontend Design.
+              Final-year Data Science undergraduate and Data & AI intern building intelligent applications,
+              enterprise analytics solutions, and scalable data-driven platforms.
             </p>
             <div className="hero-btns-wrapper">
               <div className="hero-btns">
-                <Link to="/projects" className="btn btn-primary">View Projects</Link>
+                <a href="#projects" className="btn btn-primary">View Projects</a>
                 <a href={cvFile} download="CV_Buwaneka_Fernando.pdf" className="btn btn-outline">
                   <FaFileDownload /> Download CV
                 </a>
@@ -172,17 +172,22 @@ const Home = () => {
             </div>
           </div>
           <div className="about-content">
-            <h3 className="about-subheading">Personal Information</h3>
+            <h3 className="about-subheading">Building practical AI and data solutions</h3>
+            <p className="about-summary">
+              I combine data engineering, machine learning, cloud platforms, and full-stack development to turn
+              complex data into useful products and business insights. My experience includes enterprise dashboards,
+              Data Lakehouse initiatives, multi-agent applications, NLP research, and AI-powered event experiences.
+            </p>
             <div className="personal-info-grid">
               <div className="info-item"><span>Name:</span> Buwaneka Fernando</div>
               <div className="info-item"><span>Email:</span> fernandobuwaneka@gmail.com</div>
               <div className="info-item"><span>Phone:</span> +94 76 226 5366</div>
               <div className="info-item"><span>Address:</span> Panadura, SL</div>
               <div className="info-item"><span>Zip Code:</span> 12500</div>
-              <div className="info-item"><span>Experience:</span> Internship</div>
+              <div className="info-item"><span>Current role:</span> Intern - Data and AI</div>
             </div>
 
-            <a href={cvFile} download className="btn btn-primary mt-2">Hire Me</a>
+            <a href={cvFile} download="Buwaneka_Fernando_CV.pdf" className="btn btn-primary mt-2">Download CV</a>
           </div>
         </div>
       </Section>
@@ -275,8 +280,8 @@ const Home = () => {
               <p className="stat-label">Web Projects</p>
             </div>
             <div className="stat-card">
-              <h2 className="stat-number">{problemSolvingProjects}+</h2>
-              <p className="stat-label">Problem Solving</p>
+              <h2 className="stat-number">{featuredProjects}</h2>
+              <p className="stat-label">Featured Projects</p>
             </div>
           </div>
         </div>
@@ -300,10 +305,10 @@ const Home = () => {
             <div key={project.id} className="project-card">
               <div className="project-img">
                 <img src={project.image} alt={project.title} className="primary-img" />
-                <img src={project.hoverImage} alt={project.title} className="secondary-img" />
+                {project.hoverImage && <img src={project.hoverImage} alt={`${project.title} preview`} className="secondary-img" />}
                 <div className="project-overlay">
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="icon-btn"><FaGithub /></a>
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="icon-btn"><FaExternalLinkAlt /></a>
+                  {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="icon-btn"><FaExternalLinkAlt /></a>}
                 </div>
               </div>
 
@@ -318,6 +323,45 @@ const Home = () => {
               </div>
             </div>
           ))}
+        </div>
+      </Section>
+
+      {/* Achievements & Leadership Section */}
+      <Section id="achievements" className="achievements-section">
+        <div className="section-head">
+          <p className="section-subtitle">Beyond Technical Work</p>
+          <h2 className="section-title">Achievements <span className="text-gradient">& Leadership</span></h2>
+          <div className="underline"></div>
+        </div>
+
+        <div className="achievement-layout">
+          <div>
+            <h3 className="achievement-column-title"><FaTrophy /> Achievements</h3>
+            <div className="achievement-list">
+              {achievements.map((item) => (
+                <article key={item.id} className="achievement-card">
+                  <h3>{item.title}</h3>
+                  <h4>{item.organization}</h4>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="achievement-column-title"><FaUsers /> Leadership & Volunteering</h3>
+            <div className="achievement-list">
+              {leadership.map((item) => (
+                <article key={item.id} className="achievement-card leadership-card">
+                  <div className="leadership-heading">
+                    <h3>{item.organization}</h3>
+                    <span>{item.period}</span>
+                  </div>
+                  <p>{item.roles}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -358,7 +402,7 @@ const Home = () => {
         <div className="contact-container">
           <div className="contact-info">
             <h3>Contact Information</h3>
-            <p>I'm always open to discussing new projects or creative ideas.</p>
+            <p>I'm open to discussing AI, data engineering, analytics, cloud development, and collaborative project opportunities.</p>
             <div className="contact-details">
               <div className="contact-item">
                 <FaEnvelope className="contact-icon" />

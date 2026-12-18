@@ -3,6 +3,73 @@
   background-color: var(--bg-secondary);
 }
 
+.achievement-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.achievement-column-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+  color: var(--text-primary);
+}
+
+.achievement-column-title svg {
+  color: var(--accent-color);
+}
+
+.achievement-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.achievement-card {
+  padding: 1.35rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--card-bg);
+  transition: var(--transition);
+}
+
+.achievement-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+}
+
+.achievement-card h3 {
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+}
+
+.achievement-card h4,
+.leadership-heading span {
+  margin: 0 0 0.7rem;
+  color: var(--accent-color);
+  font-size: 0.9rem;
+}
+
+.achievement-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.leadership-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-summary {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
 .certificates-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -82,5 +149,15 @@
 @media (max-width: 576px) {
   .certificates-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .achievement-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .leadership-heading {
+    display: block;
   }
 }

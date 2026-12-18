@@ -29,6 +29,7 @@ const Navbar = ({ theme, toggleTheme }) => {
           <li><a href="#about" onClick={() => setIsOpen(false)}>About</a></li>
           <li><a href="#skills" onClick={() => setIsOpen(false)}>Skills</a></li>
           <li><a href="#projects" onClick={() => setIsOpen(false)}>Projects</a></li>
+          <li><a href="#achievements" onClick={() => setIsOpen(false)}>Achievements</a></li>
           <li><a href="#certificates" onClick={() => setIsOpen(false)}>Certificates</a></li>
           <li><a href="#resume" onClick={() => setIsOpen(false)}>Resume</a></li>
           <li><a href="#contact" onClick={() => setIsOpen(false)}>Contact</a></li>
