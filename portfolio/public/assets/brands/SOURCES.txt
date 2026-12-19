@@ -1,0 +1,6 @@
+Brand marks identify the user's affiliations and tools; no endorsement is implied.
+John Keells IT symbol: cropped from SAP Partner Finder partner profile image https://partnerfinder.sap.com/sap/details/api/media/storage/0002324675/bcee4038-9431-4096-91fc-38ff40fedc33.jpg
+Bank of Ceylon logo: https://africa.adam-i.com/companylogos/b2038ead7b1648a804b8ab23e5c2f5c8.png
+SLIIT logo: https://www.sliit.lk/build/assets/images/logo.svg
+Microsoft Fabric and Power BI marks: Microsoft customer story and Microsoft Store image assets respectively.
+Technology icons: react-icons (Simple Icons, Font Awesome, VS Code Icons and Feather).
